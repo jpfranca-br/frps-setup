@@ -2,6 +2,18 @@
 
 This script is designed to configure and set up a [Fast Reverse Proxy Server - FRP](https://github.com/fatedier/frp) environment on a clean Ubuntu Linux server. It automates the process of configuring the server for domain-based reverse proxying and security using Let's Encrypt SSL certificates and FRP.
 
+## TL;DR
+
+- **What it is:** sets up an [FRP](https://github.com/fatedier/frp) server with Nginx and Let's Encrypt on a clean Ubuntu server, so services on your home network can be reached through your own domains.
+- **Before you start:** point DNS **A records** for the server and for each internal service at the server's IP, and use a sudo user.
+- **Run:**
+  ```bash
+  sudo apt install git -y && git clone https://github.com/jpfranca-br/frps-setup.git
+  cd frps-setup && chmod +x frps-setup.sh && ./frps-setup.sh
+  ```
+- **Answer the prompts:** your email, the domains, and an FRP token you choose.
+- **On each home machine:** create `frpc.toml` with the server address, the token and the service's local port (see [Client Configuration](#client-configuration)), then run `frpc -c frpc.toml`.
+
 ## Prerequisites
 
 Before running this script, ensure you have:
